@@ -1,0 +1,11 @@
+{
+  "name": "rex-fork",
+  "owner": { "name": "litriggy" },
+  "plugins": [
+    {
+      "name": "rex-fork",
+      "source": "./",
+      "description": "Fork the current Claude Code session into Rex: a tab here, a new Rex session, or several tabs at once."
+    }
+  ]
+}

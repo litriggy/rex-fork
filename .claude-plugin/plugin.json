@@ -1,0 +1,9 @@
+{
+  "name": "rex-fork",
+  "version": "1.0.0",
+  "description": "Fork the current Claude Code session into Rex: a tab here, a new Rex session, or several tabs at once.",
+  "author": { "name": "litriggy" },
+  "repository": "https://github.com/litriggy/rex-fork",
+  "license": "MIT",
+  "keywords": ["rex", "fork", "session", "terminal"]
+}
