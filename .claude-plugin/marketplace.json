@@ -1,11 +1,12 @@
 {
   "name": "rex-fork",
+  "description": "Claude Code skill that forks the current session into Rex tabs or sessions.",
   "owner": { "name": "litriggy" },
   "plugins": [
     {
       "name": "rex-fork",
       "source": "./",
-      "description": "Fork the current Claude Code session into Rex: a tab here, a new Rex session, or several tabs at once."
+      "description": "Fork the current Claude Code session into Rex: a tab here, a new Rex session, or several tabs at once. Called mid-task, either this session or the fork carries on."
     }
   ]
 }
