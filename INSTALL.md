@@ -1,56 +1,41 @@
-# 설치 가이드 / Installation guide
+# Installing rex-fork
 
-`/rex-fork`는 지금 돌고 있는 Claude Code 세션을 Rex 터미널의 탭이나 세션으로 포크하는 Claude Code 스킬이에요. 이 문서는 설치, 설치 확인, 업데이트, 삭제, 문제 해결을 다뤄요. 쓰는 법은 [README](README.md)에 있어요.
+**English** · [한국어](INSTALL.ko.md)
 
-English: see [the short version at the end](#english).
+## 1. Requirements
 
-## 1. 필요한 것
-
-| 필요한 것 | 확인 방법 | 참고 |
+| What | Check | Notes |
 |---|---|---|
-| Rex 앱 | Rex 터미널에서 `echo $TERM_PROGRAM` → `rex` | Claude Code는 Rex 터미널 안에서 실행해야 해요. macOS에서 확인했어요 |
-| `rex` 명령 | Rex 터미널에서 `rex ls` | Rex 터미널에서는 Rex가 `rex`를 PATH에 넣어 줘요 |
-| Claude Code | `claude --version` | 2.1.351, 2.1.352에서 확인했어요 |
-| `jq` | `jq --version` | 최근 macOS에는 `/usr/bin/jq`가 들어 있어요. 없으면 `brew install jq` |
+| Rex | `echo $TERM_PROGRAM` in a Rex terminal prints `rex` | Start Claude Code inside a Rex terminal. Tested with Rex 1.0.1 on macOS 26.2 |
+| `rex` command | `rex ls` in a Rex terminal | Rex puts `rex` on the `PATH` of its terminals |
+| Claude Code | `claude --version` | Tested with 2.1.351–2.1.352 |
+| `jq` | `jq --version` | Recent macOS has `/usr/bin/jq`; otherwise `brew install jq` |
 
-포크는 Rex가 새로 띄운 셸에서 `claude`를 실행해요. 이 셸은 로그인 셸 환경과 셸 설정 파일(zsh라면 `~/.zshrc`)을 읽으니, 새 터미널에서 `claude`가 실행되면 충분해요. 미리 확인하려면:
+A fork starts `claude` in a new shell that reads your shell's startup files (`~/.zshrc` for zsh), so if `claude` runs in a new terminal, it runs there too.
 
-```sh
-rex new rex-fork-check --interactive --keep-open -- claude --version
-```
+## 2. Install
 
-Rex 앱에서 `rex-fork-check` 세션을 열어 버전이 찍혔는지 보고, `rex kill rex-fork-check`로 닫아요.
+Pick one. With both, `/rex-fork` and `/rex-fork:rex-fork` both show up.
 
-## 2. 설치
+### As a plugin: `/rex-fork:rex-fork`
 
-방법은 둘이에요. 하나만 고르세요. 둘 다 설치하면 `/rex-fork`와 `/rex-fork:rex-fork`가 함께 보여요.
-
-| 방법 | 부르는 이름 | 업데이트 |
-|---|---|---|
-| A. 플러그인 | `/rex-fork:rex-fork` | `claude plugin update` |
-| B. 개인 스킬 | `/rex-fork` | 파일을 다시 받기 |
-
-### A. 플러그인으로
-
-Claude Code 안에서:
+In Claude Code:
 
 ```
 /plugin marketplace add litriggy/rex-fork
 /plugin install rex-fork@rex-fork
 ```
 
-터미널에서 해도 돼요:
+Or from a terminal:
 
 ```sh
 claude plugin marketplace add litriggy/rex-fork
 claude plugin install rex-fork@rex-fork
 ```
 
-설치한 뒤 Claude Code를 다시 시작하세요. 플러그인 스킬은 플러그인 이름이 앞에 붙어서 `/rex-fork:rex-fork`로 불러요.
+Restart Claude Code afterwards. A plugin's skill is named after the plugin, so it is `/rex-fork:rex-fork`.
 
-### B. 개인 스킬로
-
-모든 프로젝트에서 `/rex-fork`로 쓰려면:
+### As a personal skill: `/rex-fork`
 
 ```sh
 mkdir -p ~/.claude/skills/rex-fork
@@ -58,75 +43,50 @@ curl -fsSL https://raw.githubusercontent.com/litriggy/rex-fork/main/skills/rex-f
   -o ~/.claude/skills/rex-fork/SKILL.md
 ```
 
-한 프로젝트에서만 쓰려면 `~/.claude/skills` 대신 그 프로젝트의 `.claude/skills/rex-fork/SKILL.md`에 두세요. 새 스킬은 보통 바로 잡히지만, 목록에 안 보이면 Claude Code를 다시 시작하세요.
+For one project only, put it in that project's `.claude/skills/rex-fork/SKILL.md` instead. A new skill is usually picked up at once; if it isn't listed, restart Claude Code.
 
-## 3. 설치 확인
+## 3. Check
 
-1. Rex 터미널에서 Claude Code를 시작해요.
-2. `/rex-fork`(플러그인이면 `/rex-fork:rex-fork`)를 입력하면 명령 목록에 `[탭|새 세션|<세션 이름>] [개수] [라벨] [포크에 넘기기|멈춤]` 힌트와 함께 보여요.
-3. `/rex-fork 탭`을 실행해요. 지금 Rex 세션에 탭이 하나 생기고, 그 탭에 이 대화를 이어받은 Claude Code가 떠요. 화면은 지금 탭에 그대로 있어요.
-4. 새 탭에 `Accessing workspace` 신뢰 확인 창이 뜨면 그 탭에서 직접 `Yes, I trust this folder`를 고르세요. 홈 폴더처럼 신뢰가 저장되지 않는 폴더에서는 포크할 때마다 떠요. 스킬은 대신 답하지 않아요.
+1. Start Claude Code in a Rex terminal.
+2. Type `/rex-fork` (`/rex-fork:rex-fork` for the plugin). It is listed with the hint `[탭|새 세션|<세션 이름>] [개수] [라벨] [포크에 넘기기|멈춤]`: a tab, a new session or a session's name, then a count, a label, and hand off or stop.
+3. Run `/rex-fork 탭` (`탭`: tab). A tab opens in this Rex session with Claude Code continuing the conversation, and the screen stays on the current tab.
+4. If the new tab shows the `Accessing workspace` prompt, choose `Yes, I trust this folder` in that tab yourself. In folders where trust isn't remembered, such as your home folder, it shows on every fork.
 
-권한 모드에 따라 스킬이 Bash 스크립트를 실행하기 전에 승인을 물어요. 스크립트는 `rex`, `jq`, `find`, `grep`, `mktemp`를 쓰고, 이 세션의 기록 파일은 읽기만 해요.
+Depending on the permission mode, Claude asks before running the skill's Bash script. The script uses `rex`, `jq`, `find`, `grep` and `mktemp`, and only reads this session's transcript.
 
-## 4. 업데이트
+## 4. Update
 
-- 플러그인: 아래를 실행한 뒤 Claude Code를 다시 시작해요.
+- Plugin: run these, then restart Claude Code.
 
   ```sh
   claude plugin marketplace update rex-fork
   claude plugin update rex-fork@rex-fork
   ```
 
-- 개인 스킬: 2-B의 `curl` 명령을 다시 실행해요.
+- Personal skill: run the `curl` from 2 again.
 
-## 5. 삭제
+## 5. Uninstall
 
-- 플러그인:
+- Plugin:
 
   ```sh
   claude plugin uninstall rex-fork@rex-fork
   claude plugin marketplace remove rex-fork
   ```
 
-- 개인 스킬: `rm -r ~/.claude/skills/rex-fork`
+- Personal skill: `rm -r ~/.claude/skills/rex-fork`
 
-## 6. 문제 해결
+## 6. Troubleshooting
 
-| 증상 | 해결 |
+The skill's messages are in Korean, so the rows quote them as they appear, with their meaning.
+
+| Problem | Fix |
 |---|---|
-| `/rex-fork`가 목록에 없어요 | 파일이 `~/.claude/skills/rex-fork/SKILL.md`에 있는지 보고 Claude Code를 다시 시작해요. 플러그인으로 설치했으면 `/rex-fork:rex-fork`로 찾아요. |
-| `이 Claude는 Rex 터미널 안에서 돌고 있지 않음` | Claude Code가 Rex 밖(다른 터미널이나 IDE)에서 돌고 있어요. Rex 터미널에서 Claude Code를 시작하세요. |
-| `rex: command not found` | Rex 터미널 밖이에요. Rex 터미널 안에서는 Rex가 `rex`를 PATH에 넣어 줘요. |
-| 포크 탭이 열렸다가 바로 닫혀요 | 포크를 띄운 셸이 `claude`를 못 찾는 경우가 많아요. 1의 `rex-fork-check` 명령으로 확인하세요. |
-| 포크마다 신뢰 확인 창이 떠요 | 홈 폴더처럼 신뢰가 세션 단위로만 남는 폴더에서는 정상이에요. 프로젝트 폴더는 한 번 신뢰하면 다시 뜨지 않아요. |
-| `세션 기록을 찾지 못함` | 세션 기록이 `~/.claude/projects`(`CLAUDE_CONFIG_DIR`을 쓰면 그 아래 `projects`)에 있어야 해요. |
+| `/rex-fork` isn't listed | Check that the file is at `~/.claude/skills/rex-fork/SKILL.md` and restart Claude Code. Installed as a plugin, look for `/rex-fork:rex-fork`. |
+| `이 Claude는 Rex 터미널 안에서 돌고 있지 않음` (this Claude isn't running in a Rex terminal) | Claude Code is running outside Rex, in another terminal or an IDE. Start it in a Rex terminal. |
+| `rex: command not found` | You're outside a Rex terminal. Inside one, Rex puts `rex` on the `PATH`. |
+| The fork tab opens and closes at once | Usually the new shell can't find `claude`. Check with `rex new rex-fork-check --interactive --keep-open -- claude --version`, open the `rex-fork-check` session to see the output, then `rex kill rex-fork-check`. |
+| Every fork shows the trust prompt | Expected in folders where trust isn't remembered, such as your home folder. A project folder asks once. |
+| `세션 기록을 찾지 못함` (session transcript not found) | The transcript must be under `~/.claude/projects`, or under `projects` in `CLAUDE_CONFIG_DIR` if you set it. |
 | `jq: command not found` | `brew install jq` |
-| 포크에 넘긴 작업이 시작되지 않아요 | 그 탭의 신뢰 확인 창에서 Yes를 골랐는지 봐요. 그래도 멈춰 있으면 그 탭에서 Enter를 누르거나 "하던 작업 이어서 해"라고 보내요. |
-
-## English
-
-**Requirements:** the Rex app, Claude Code started inside a Rex terminal (Rex puts `rex` on `PATH` there), and `jq`. Forks start `claude` in an interactive login shell, so `claude` must be on the `PATH` that shell sets up, for example from `~/.zshrc`. Check with `rex new rex-fork-check --interactive --keep-open -- claude --version`, then `rex kill rex-fork-check`. Tested on macOS 26.2 with Rex 1.0.1 and Claude Code 2.1.351–2.1.352.
-
-**Install** one of these:
-
-- As a plugin, invoked as `/rex-fork:rex-fork`. Restart Claude Code afterwards.
-
-  ```
-  /plugin marketplace add litriggy/rex-fork
-  /plugin install rex-fork@rex-fork
-  ```
-
-- As a personal skill, invoked as `/rex-fork`:
-
-  ```sh
-  mkdir -p ~/.claude/skills/rex-fork
-  curl -fsSL https://raw.githubusercontent.com/litriggy/rex-fork/main/skills/rex-fork/SKILL.md \
-    -o ~/.claude/skills/rex-fork/SKILL.md
-  ```
-
-**Check:** in a Rex terminal, run `/rex-fork 탭` (`탭` means "tab"). A new tab opens with a Claude Code session that continues this conversation. If that tab shows the folder trust prompt, answer it there yourself; the skill never answers it for you.
-
-**Update:** `claude plugin marketplace update rex-fork && claude plugin update rex-fork@rex-fork` for the plugin, or re-run the `curl` for the personal skill.
-
-**Uninstall:** `claude plugin uninstall rex-fork@rex-fork` (and `claude plugin marketplace remove rex-fork`), or `rm -r ~/.claude/skills/rex-fork`.
+| A handed-off task doesn't start | Check that you chose Yes at that tab's trust prompt. If it still waits, press Enter in that tab or tell it to carry on with the work. |
